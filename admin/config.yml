@@ -1,0 +1,20 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "peintures"          # Dossier où les images sont stockées
+public_folder: "/peintures"        # Chemin public pour les images
+
+collections:
+  - name: "oeuvres"                # Nom de la collection
+    label: "Œuvres d'art"
+    folder: "_data"                # On va créer ce dossier
+    create: true                   # Permet de créer de nouvelles œuvres
+    slug: "{{titre}}"
+    fields:
+      - { label: "ID", name: "id", widget: "number" }
+      - { label: "Titre", name: "titre", widget: "string" }
+      - { label: "Mis en avant ?", name: "featured", widget: "boolean", default: false }
+      - { label: "Fichier image", name: "fichier", widget: "image" }
+      - { label: "Technique", name: "technique", widget: "string" }
+      - { label: "Dimensions", name: "dimensions", widget: "string" }
