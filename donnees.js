@@ -3,7 +3,6 @@ const oeuvres = [
     {
         id: 1,
         titre: "Africaine Peuls",
-        featured: true,
         fichier: "africaine-peuls-huile-sur-toile-70cmx-50-cm.jpg",
         technique: "Huile sur toile",
         dimensions: "70cm x 50cm"
@@ -25,7 +24,6 @@ const oeuvres = [
     {
         id: 4,
         titre: "Annecy le Vieux",
-        featured: true,
         fichier: "annecy-le-vieux-huile-sur-toile-65cmx45cm.jpg",
         technique: "Huile sur toile",
         dimensions: "65cm x 45cm"
@@ -236,6 +234,7 @@ const oeuvres = [
     {
         id: 34,
         titre: "La Puissance du Regard",
+        featured: true,
         fichier: "la-puissance-du-regard-huile-sur-toile-90-x-60-cm.jpg",
         technique: "Huile sur toile",
         dimensions: "90cm x 60cm"
@@ -313,6 +312,7 @@ const oeuvres = [
     {
         id: 45,
         titre: "Mystic",
+        featured: true,
         fichier: "mystic-huile-sur-toile-1m60-x-1m40.jpg",
         technique: "Huile sur toile",
         dimensions: "1m60 x 1m40"
@@ -376,6 +376,7 @@ const oeuvres = [
     {
         id: 54,
         titre: "Rêverie au Clair de Lune",
+        featured: true,
         fichier: "rêverie-au-clair-de-lune-huile-sur-toile-55cm-x35-cm.jpg",
         technique: "Huile sur toile",
         dimensions: "55cm x 35cm"
