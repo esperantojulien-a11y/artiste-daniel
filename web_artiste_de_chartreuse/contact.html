@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact & Devis - Daniel Charrier</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Polices élégantes -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <header>
+        <h1>Daniel CHARRIER</h1>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="galerie.html">Galerie</a>
+            <a href="contact.html" class="actif">Contact</a>
+        </nav>
+    </header>
+
+    <section id="contact" class="container">
+        <h2>Demande de renseignement ou devis</h2>
+        <p style="text-align:center; margin-bottom: 30px; font-size: 1.1rem;">
+            Vous souhaitez acquérir une œuvre, une commande sur mesure ou simplement un renseignement ?<br />
+            Remplissez le formulaire ci-dessous, je vous répondrai dans les plus brefs délais.
+        </p>
+
+        <!-- FORMULAIRE AVEC VOTRE ID FORMPREE -->
+        <form action="https://formspree.io/f/mbdnvbvy" method="POST" class="formulaire-contact">
+
+            <!-- Champ caché pour rediriger vers la galerie après envoi (optionnel) -->
+            <input type="hidden" name="_next" value="https://votre-domaine.com/galerie.html" />
+
+            <div class="champ-groupe">
+                <label for="nom">Votre nom complet *</label>
+                <input type="text" id="nom" name="nom" placeholder="Jean Dupont" required />
+            </div>
+
+            <div class="champ-groupe">
+                <label for="email">Votre email *</label>
+                <input type="email" id="email" name="email" placeholder="jean@email.com" required />
+            </div>
+
+            <div class="champ-groupe">
+                <label for="telephone">Téléphone (optionnel)</label>
+                <input type="tel" id="telephone" name="telephone" placeholder="06 12 34 56 78" />
+            </div>
+
+            <div class="champ-groupe">
+                <label for="sujet">Type de demande *</label>
+                <select id="sujet" name="sujet" required>
+                    <option value="">-- Sélectionnez --</option>
+                    <option value="Renseignement">Renseignement général</option>
+                    <option value="Achat d'une œuvre">Achat d'une œuvre existante</option>
+                    <option value="Commande sur mesure">Commande sur mesure (portrait, paysage...)</option>
+                    <option value="Exposition">Demande pour une exposition</option>
+                    <option value="Devis">Demande de devis</option>
+                </select>
+            </div>
+
+            <div class="champ-groupe">
+                <label for="message">Votre message ou description du projet *</label>
+                <textarea id="message" name="message" rows="6" placeholder="Décrivez ce que vous souhaitez (sujet, dimensions, ambiance, date souhaitée...)" required></textarea>
+            </div>
+
+            <!-- Anti-spam (optionnel mais recommandé) -->
+            <input type="text" name="_gotcha" style="display:none" />
+
+            <button type="submit" class="bouton">Envoyer ma demande ✉️</button>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: #6b5d4e;">Vos données sont confidentielles et ne seront pas partagées.</p>
+        </form>
+    </section>
+
+    <footer>
+    <p>
+        <a href="index.html">Accueil</a> &bull; 
+        <a href="galerie.html">Galerie</a> &bull; 
+        <a href="contact.html">Contact</a> &bull; 
+        <a href="mentions-legales.html">Mentions légales</a>
+    </p>
+    <p class="copyright">&copy; 2026 Daniel Charrier - Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
