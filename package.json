@@ -1,8 +1,0 @@
-{
-  "name": "artiste-daniel",
-  "version": "1.0.0",
-  "description": "Site web de l'artiste peintre Daniel Charrier",
-  "scripts": {
-    "build": "echo 'Build completed - no build needed'"
-  }
-}
