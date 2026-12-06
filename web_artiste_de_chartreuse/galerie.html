@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galerie - Daniel Charrier</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <header>
+        <h1>Daniel CHARRIER</h1>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="galerie.html">Galerie</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section id="galerie-complete">
+        <h2>Galerie complète</h2>
+        <div class="grille" id="liste-oeuvres">
+            <!-- Les images seront chargées automatiquement par JavaScript depuis Azure -->
+        </div>
+    </section>
+
+    <footer>
+        <p>
+            <a href="index.html">Accueil</a> &bull; 
+            <a href="galerie.html">Galerie</a> &bull; 
+            <a href="contact.html">Contact</a> &bull; 
+            <a href="mentions-legales.html">Mentions légales</a>
+        </p>
+        <p class="copyright">&copy; 2026 Daniel Charrier - Tous droits réservés</p>
+    </footer>
+
+            <!-- On charge d'abord vos données -->
+    <script src="donnees.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const container = document.getElementById('liste-oeuvres');
+            
+            oeuvres.forEach(oeuvre => {
+                // 1. Gestion du prix (Réservé en vert, ou nombre avec €)
+                let textePrix = "";
+                let stylePrix = "font-weight: bold; margin-top: 5px;"; 
+
+                if (oeuvre.prix === "Réservé") {
+                    textePrix = "Réservé";
+                    stylePrix += " color: #28a745;"; // Vert
+                } else if (oeuvre.prix) {
+                    textePrix = oeuvre.prix + " €";
+                    stylePrix += " color: #3e3328;"; // Noir/Marron
+                }
+
+                // 2. Mention Vendu
+                let mentionVendu = oeuvre.vendu ? `<span style="color: #d9534f; font-weight: bold; display: block; margin-top: 5px;">Vendu</span>` : "";
+
+                // 3. Ajout de la carte
+                container.innerHTML += `
+                    <div class="carte">
+                        <img src="peintures/${oeuvre.fichier}" alt="${oeuvre.titre}" />
+                        <p class="titre-oeuvre">${oeuvre.titre}</p>
+                        <p class="description">${oeuvre.technique} - ${oeuvre.dimensions}</p>
+                        <p class="prix" style="${stylePrix}">${textePrix}</p>
+                        ${mentionVendu}
+                    </div>
+                `;
+            });
+        });
+    </script>
+
+</body>
+</html>
