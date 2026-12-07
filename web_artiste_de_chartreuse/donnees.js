@@ -87,8 +87,8 @@ const oeuvres = [
         fichier: "bonneval-sur-arc-huile-sur-toile-55cmx45cm.jpg",
         technique: "Huile sur toile",
         dimensions: "55cm x 45cm",
-        prix: null,
-        vendu: true
+        prix: 350,
+        vendu: false
     },
     {
         id: 11,
