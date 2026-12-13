@@ -1,9 +1,9 @@
 backend:
-  name: github
+  name: git-gateway
   repo: esperantojulien-a11y/artiste-daniel
   branch: main
-  base_url: https://danielcharrier.com
-  auth_endpoint: /api/auth
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
 
 media_folder: "peintures"
 public_folder: "/peintures"
