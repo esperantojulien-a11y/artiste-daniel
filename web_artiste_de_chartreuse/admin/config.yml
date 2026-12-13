@@ -3,6 +3,7 @@ backend:
   repo: esperantojulien-a11y/artiste-daniel
   branch: main
   base_url: https://danielcharrier.com
+  auth_endpoint: /api/auth
 
 media_folder: "peintures"
 public_folder: "/peintures"
