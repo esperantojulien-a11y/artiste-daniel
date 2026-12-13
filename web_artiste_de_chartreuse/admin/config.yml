@@ -1,20 +1,23 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: esperantojulien-a11y/artiste-daniel
   branch: main
+  base_url: https://danielcharrier.com
 
-media_folder: "peintures"          # Dossier où les images sont stockées
-public_folder: "/peintures"        # Chemin public pour les images
+media_folder: "peintures"
+public_folder: "/peintures"
 
 collections:
-  - name: "oeuvres"                # Nom de la collection
+  - name: "oeuvres"
     label: "Œuvres d'art"
-    folder: "_data"                # On va créer ce dossier
-    create: true                   # Permet de créer de nouvelles œuvres
+    folder: "_data/oeuvres"
+    create: true
     slug: "{{titre}}"
     fields:
-      - { label: "ID", name: "id", widget: "number" }
       - { label: "Titre", name: "titre", widget: "string" }
-      - { label: "Mis en avant ?", name: "featured", widget: "boolean", default: false }
-      - { label: "Fichier image", name: "fichier", widget: "image" }
-      - { label: "Technique", name: "technique", widget: "string" }
+      - { label: "Mis en avant sur l'accueil", name: "featured", widget: "boolean", default: false }
+      - { label: "Image de l'œuvre", name: "fichier", widget: "image" }
+      - { label: "Technique", name: "technique", widget: "string", default: "Huile sur toile" }
       - { label: "Dimensions", name: "dimensions", widget: "string" }
+      - { label: "Prix (€)", name: "prix", widget: "string", required: false }
+      - { label: "Vendu", name: "vendu", widget: "boolean", default: false, required: false }
