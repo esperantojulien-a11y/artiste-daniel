@@ -2,7 +2,9 @@ backend:
   name: git-gateway
   repo: esperantojulien-a11y/artiste-daniel
   branch: main
+  auth_type: pkce
   base_url: https://auth.decapbridge.com
+  auth_endpoint: /auth
 
 media_folder: "peintures"
 public_folder: "/peintures"
