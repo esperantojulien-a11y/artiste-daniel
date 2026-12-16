@@ -85,8 +85,13 @@
                 const data = await response.json();
                 const oeuvres = Array.isArray(data) ? data : (data.oeuvres || []);
 
+                // 1. Si des œuvres sont cochées "Mis en avant", on prend les 6 premières.
                 const featured = oeuvres.filter(oeuvre => oeuvre.featured === true);
-                const toShow = featured.length > 0 ? featured : oeuvres.slice(0, 3);
+                // 2. Sinon, on prend les 6 dernières ajoutées dans la liste (les plus récentes)
+                //    et on les affiche de la plus récente à la plus ancienne.
+                const recentes = [...oeuvres].slice(-6).reverse();
+
+                const toShow = featured.length > 0 ? featured.slice(0, 6) : recentes;
 
                 container.innerHTML = '';
 
