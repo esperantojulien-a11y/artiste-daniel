@@ -17,16 +17,14 @@
         </div>
     </header>
 
-        <section id="bio" class="container">
+    <section id="bio" class="container">
         <h2>L'Atelier</h2>
         
         <div class="bio-conteneur">
-            <!-- La photo de l'artiste -->
             <div class="photo-artiste">
                 <img src="daniel.jpg" alt="Daniel Charrier, artiste peintre" />
             </div>
             
-            <!-- Le texte de présentation -->
             <div class="bio-texte">
                 <p>
                     Je me présente Daniel CHARRIER artiste peintre Voironnais.<br />
@@ -60,54 +58,69 @@
     </section>
 
     <footer>
-    <p>
-        <a href="index.html">Accueil</a> &bull; 
-        <a href="galerie.html">Galerie</a> &bull; 
-        <a href="contact.html">Contact</a> &bull; 
-        <a href="mentions-legales.html">Mentions légales</a>
-    </p>
-    <p class="copyright">&copy; 2026 Daniel Charrier - Tous droits réservés</p>
-</footer>
+        <p>
+            <a href="index.html">Accueil</a> &bull; 
+            <a href="galerie.html">Galerie</a> &bull; 
+            <a href="contact.html">Contact</a> &bull; 
+            <a href="mentions-legales.html">Mentions légales</a>
+        </p>
+        <p class="copyright">&copy; 2026 Daniel Charrier - Tous droits réservés</p>
+    </footer>
 
-                <script src="donnees.js"></script>
-    
     <script>
-        const container = document.getElementById('liste-accueil');
-        
-        const featured = oeuvres.filter(oeuvre => oeuvre.featured === true);
-        const toShow = featured.length > 0 ? featured : oeuvres.slice(0, 3);
-        
-        toShow.forEach(oeuvre => {
-            // 1. Gestion du prix (Réservé en vert, ou nombre avec €)
-            let textePrix = "";
-            let stylePrix = "font-weight: bold; margin-top: 5px;";
-
-            if (oeuvre.prix === "Réservé") {
-                textePrix = "Réservé";
-                stylePrix += " color: #28a745;"; // Vert
-            } else if (oeuvre.prix) {
-                textePrix = oeuvre.prix + " €";
-                stylePrix += " color: #3e3328;"; // Noir/Marron
-            }
-
-            // 2. Mention Vendu
-            let mentionVendu = oeuvre.vendu ? `<span style="color: #d9534f; font-weight: bold; display: block; margin-top: 5px;">Vendu</span>` : "";
-
-            // 3. Affichage de la carte
-            container.innerHTML += `
-                <div class="carte">
-                    <img src="peintures/${oeuvre.fichier}" alt="${oeuvre.titre}" />
-                    <p class="titre-oeuvre">${oeuvre.titre}</p>
-                    <p class="description">${oeuvre.technique} - ${oeuvre.dimensions}</p>
-                    <p class="prix" style="${stylePrix}">${textePrix}</p>
-                    ${mentionVendu}
-                </div>
-            `;
-        });
-
-        if (toShow.length === 0) {
-            container.innerHTML = '<p style="text-align:center; color:#7a6b5c;">Aucune œuvre récente à afficher pour le moment.</p>';
+        function getImageSrc(fichier) {
+            if (!fichier) return '';
+            if (fichier.startsWith('http') || fichier.startsWith('/')) return fichier;
+            if (fichier.startsWith('peintures/')) return fichier;
+            return 'peintures/' + fichier;
         }
+
+        document.addEventListener("DOMContentLoaded", async function() {
+            const container = document.getElementById('liste-accueil');
+
+            try {
+                const response = await fetch('_data/oeuvres.json');
+                if (!response.ok) throw new Error('Fichier introuvable');
+                const data = await response.json();
+                const oeuvres = data.oeuvres || [];
+
+                const featured = oeuvres.filter(oeuvre => oeuvre.featured === true);
+                const toShow = featured.length > 0 ? featured : oeuvres.slice(0, 3);
+
+                container.innerHTML = '';
+
+                toShow.forEach(oeuvre => {
+                    let textePrix = "";
+                    let stylePrix = "font-weight: bold; margin-top: 5px;";
+
+                    if (oeuvre.prix === "Réservé") {
+                        textePrix = "Réservé";
+                        stylePrix += " color: #28a745;";
+                    } else if (oeuvre.prix) {
+                        textePrix = oeuvre.prix + " €";
+                        stylePrix += " color: #3e3328;";
+                    }
+
+                    let mentionVendu = oeuvre.vendu ? `<span style="color: #d9534f; font-weight: bold; display: block; margin-top: 5px;">Vendu</span>` : "";
+
+                    container.innerHTML += `
+                        <div class="carte">
+                            <img src="${getImageSrc(oeuvre.fichier)}" alt="${oeuvre.titre}" />
+                            <p class="titre-oeuvre">${oeuvre.titre}</p>
+                            <p class="description">${oeuvre.technique} - ${oeuvre.dimensions}</p>
+                            <p class="prix" style="${stylePrix}">${textePrix}</p>
+                            ${mentionVendu}
+                        </div>
+                    `;
+                });
+
+                if (toShow.length === 0) {
+                    container.innerHTML = '<p style="text-align:center; color:#7a6b5c;">Aucune œuvre récente à afficher pour le moment.</p>';
+                }
+            } catch (error) {
+                container.innerHTML = '<p style="text-align:center; color:#7a6b5c;">Aucune œuvre récente à afficher pour le moment.</p>';
+            }
+        });
     </script>
 </body>
 </html>
