@@ -25,7 +25,7 @@ auth:
 logo_url: https://decapbridge.com/decapcms-with-bridge.svg
 site_url: https://danielcharrier.com
 
-media_folder: "peintures"
+media_folder: "web_artiste_de_chartreuse/peintures"
 public_folder: "/peintures"
 
 collections:
@@ -34,7 +34,7 @@ collections:
     files:
       - name: "liste"
         label: "Gestion des œuvres"
-        file: "_data/oeuvres.json"
+        file: "web_artiste_de_chartreuse/_data/oeuvres.json"
         fields:
           - label: "Liste des œuvres"
             name: "oeuvres"
