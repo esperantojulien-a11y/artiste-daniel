@@ -1,6 +1,6 @@
 ---
 titre: Chaussure fleurie
-featured: false
+featured: true
 fichier: /peintures/1000014563.jpg
 technique: Huile sur toile
 dimensions: 45cm x 35 cm
