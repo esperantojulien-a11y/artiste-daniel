@@ -20,7 +20,7 @@
     <section id="galerie-complete">
         <h2>Galerie complète</h2>
         <div class="grille" id="liste-oeuvres">
-            <!-- Les images seront chargées automatiquement par JavaScript depuis Azure -->
+            <!-- Les œuvres seront chargées automatiquement -->
         </div>
     </section>
 
@@ -34,40 +34,56 @@
         <p class="copyright">&copy; 2026 Daniel Charrier - Tous droits réservés</p>
     </footer>
 
-            <!-- On charge d'abord vos données -->
-    <script src="donnees.js"></script>
-
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
+        function getImageSrc(fichier) {
+            if (!fichier) return '';
+            if (fichier.startsWith('http') || fichier.startsWith('/')) return fichier;
+            if (fichier.startsWith('peintures/')) return fichier;
+            return 'peintures/' + fichier;
+        }
+
+        document.addEventListener("DOMContentLoaded", async function() {
             const container = document.getElementById('liste-oeuvres');
-            
-            oeuvres.forEach(oeuvre => {
-                // 1. Gestion du prix (Réservé en vert, ou nombre avec €)
-                let textePrix = "";
-                let stylePrix = "font-weight: bold; margin-top: 5px;"; 
 
-                if (oeuvre.prix === "Réservé") {
-                    textePrix = "Réservé";
-                    stylePrix += " color: #28a745;"; // Vert
-                } else if (oeuvre.prix) {
-                    textePrix = oeuvre.prix + " €";
-                    stylePrix += " color: #3e3328;"; // Noir/Marron
+            try {
+                const response = await fetch('_data/oeuvres.json');
+                if (!response.ok) throw new Error('Fichier introuvable');
+                const data = await response.json();
+                const oeuvres = data.oeuvres || [];
+
+                container.innerHTML = '';
+
+                oeuvres.forEach(oeuvre => {
+                    let textePrix = "";
+                    let stylePrix = "font-weight: bold; margin-top: 5px;";
+
+                    if (oeuvre.prix === "Réservé") {
+                        textePrix = "Réservé";
+                        stylePrix += " color: #28a745;";
+                    } else if (oeuvre.prix) {
+                        textePrix = oeuvre.prix + " €";
+                        stylePrix += " color: #3e3328;";
+                    }
+
+                    let mentionVendu = oeuvre.vendu ? `<span style="color: #d9534f; font-weight: bold; display: block; margin-top: 5px;">Vendu</span>` : "";
+
+                    container.innerHTML += `
+                        <div class="carte">
+                            <img src="${getImageSrc(oeuvre.fichier)}" alt="${oeuvre.titre}" />
+                            <p class="titre-oeuvre">${oeuvre.titre}</p>
+                            <p class="description">${oeuvre.technique} - ${oeuvre.dimensions}</p>
+                            <p class="prix" style="${stylePrix}">${textePrix}</p>
+                            ${mentionVendu}
+                        </div>
+                    `;
+                });
+
+                if (oeuvres.length === 0) {
+                    container.innerHTML = '<p style="text-align:center; color:#7a6b5c;">Aucune œuvre à afficher pour le moment.</p>';
                 }
-
-                // 2. Mention Vendu
-                let mentionVendu = oeuvre.vendu ? `<span style="color: #d9534f; font-weight: bold; display: block; margin-top: 5px;">Vendu</span>` : "";
-
-                // 3. Ajout de la carte
-                container.innerHTML += `
-                    <div class="carte">
-                        <img src="peintures/${oeuvre.fichier}" alt="${oeuvre.titre}" />
-                        <p class="titre-oeuvre">${oeuvre.titre}</p>
-                        <p class="description">${oeuvre.technique} - ${oeuvre.dimensions}</p>
-                        <p class="prix" style="${stylePrix}">${textePrix}</p>
-                        ${mentionVendu}
-                    </div>
-                `;
-            });
+            } catch (error) {
+                container.innerHTML = '<p style="text-align:center; color:#7a6b5c;">Aucune œuvre à afficher pour le moment.</p>';
+            }
         });
     </script>
 
