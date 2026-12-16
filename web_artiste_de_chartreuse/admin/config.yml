@@ -42,7 +42,7 @@ collections:
             summary: "{{fields.titre}}"
             fields:
               - { label: "Titre", name: "titre", widget: "string" }
-              - { label: "Mis en avant sur l'accueil", name: "featured", widget: "boolean", default: false }
+              - { label: "Mis en avant sur l'accueil", name: "featured", widget: "boolean", default: false, hint: "Cochez pour afficher sur la page d'accueil. Seules les 6 premières œuvres cochées seront visibles." }
               - { label: "Image de l'œuvre", name: "fichier", widget: "image" }
               - { label: "Technique", name: "technique", widget: "string", default: "Huile sur toile" }
               - { label: "Dimensions", name: "dimensions", widget: "string" }
