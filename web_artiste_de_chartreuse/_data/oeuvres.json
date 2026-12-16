@@ -1,3 +1,13 @@
 {
-  "oeuvres": []
+  "oeuvres": [
+    {
+      "titre": "Chaussure fleurie",
+      "featured": true,
+      "fichier": "peintures/chaussure-fleurie.jpg",
+      "technique": "Huile sur toile",
+      "dimensions": "70cm x 50cm",
+      "prix": "1200",
+      "vendu": false
+    }
+  ]
 }
