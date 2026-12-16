@@ -38,18 +38,19 @@
         function getImageSrc(fichier) {
             if (!fichier) return '';
             if (fichier.startsWith('http') || fichier.startsWith('/')) return fichier;
-            if (fichier.startsWith('peintures/')) return fichier;
-            return 'peintures/' + fichier;
+            if (fichier.startsWith('peintures/')) return '/' + fichier;
+            return '/peintures/' + fichier;
         }
 
         document.addEventListener("DOMContentLoaded", async function() {
             const container = document.getElementById('liste-oeuvres');
 
             try {
-                const response = await fetch('_data/oeuvres.json');
-                if (!response.ok) throw new Error('Fichier introuvable');
+                const response = await fetch('/_data/oeuvres.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Fichier introuvable : HTTP ' + response.status);
+
                 const data = await response.json();
-                const oeuvres = data.oeuvres || [];
+                const oeuvres = Array.isArray(data) ? data : (data.oeuvres || []);
 
                 container.innerHTML = '';
 
@@ -65,7 +66,9 @@
                         stylePrix += " color: #3e3328;";
                     }
 
-                    let mentionVendu = oeuvre.vendu ? `<span style="color: #d9534f; font-weight: bold; display: block; margin-top: 5px;">Vendu</span>` : "";
+                    const mentionVendu = oeuvre.vendu
+                        ? `<span style="color: #d9534f; font-weight: bold; display: block; margin-top: 5px;">Vendu</span>`
+                        : "";
 
                     container.innerHTML += `
                         <div class="carte">
@@ -82,6 +85,7 @@
                     container.innerHTML = '<p style="text-align:center; color:#7a6b5c;">Aucune œuvre à afficher pour le moment.</p>';
                 }
             } catch (error) {
+                console.error('Erreur chargement œuvres :', error);
                 container.innerHTML = '<p style="text-align:center; color:#7a6b5c;">Aucune œuvre à afficher pour le moment.</p>';
             }
         });
