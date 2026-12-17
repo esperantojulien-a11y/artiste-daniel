@@ -557,6 +557,14 @@
       "dimensions": "70cm x 50cm",
       "prix": "220",
       "vendu": false
+    },
+    {
+      "featured": false,
+      "technique": "Huile sur toile",
+      "vendu": true,
+      "fichier": "/peintures/1000014557.jpg",
+      "titre": "Père et fils",
+      "dimensions": "45cm x 35cm"
     }
   ]
 }
