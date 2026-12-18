@@ -541,21 +541,21 @@
       "vendu": false
     },
     {
-      "titre": "Une Fin de Loup",
-      "featured": false,
-      "fichier": "une-fin-de-loup-huile-sur-toile-115cmx80cm.JPG",
-      "technique": "Huile sur toile",
-      "dimensions": "115cm x 80cm",
-      "prix": "890",
-      "vendu": false
-    },
-    {
       "titre": "Chaussure fleurie",
       "featured": true,
       "fichier": "1000014563.jpg",
       "technique": "Huile sur toile",
       "dimensions": "70cm x 50cm",
       "prix": "220",
+      "vendu": false
+    },
+    {
+      "titre": "Une Fin de Loup",
+      "featured": false,
+      "fichier": "une-fin-de-loup-huile-sur-toile-115cmx80cm.JPG",
+      "technique": "Huile sur toile",
+      "dimensions": "115cm x 80cm",
+      "prix": "890",
       "vendu": false
     },
     {
