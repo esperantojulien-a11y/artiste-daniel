@@ -1,132 +1,567 @@
 <!DOCTYPE html>
+<!--
+  PAGE D'ADMINISTRATION (Decap CMS) : https://danielcharrier.com/admin/
+  Emplacement : web_artiste_de_chartreuse/admin/index.html
+
+  ATTENTION : ne jamais coller ici le contenu de la page d'accueil.
+  Le fichier de la page d'accueil porte le même nom, mais il se trouve
+  un dossier plus haut : web_artiste_de_chartreuse/index.html
+-->
 <html lang="fr">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daniel Charrier - Artiste Peintre</title>
-    <link rel="stylesheet" href="style.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Administration - Daniel Charrier</title>
+
+  <!-- Fichier de configuration lu par Decap CMS -->
+  <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+
+  <style>
+    /* =====================================================
+       Palette du site
+       ===================================================== */
+    :root {
+      --beige: #f5efe6;
+      --beige-clair: #fbf8f2;
+      --beige-fonce: #e6dac9;
+      --bordure: #d4c5b2;
+      --dore: #8a6f54;
+      --brun: #3e3328;
+      --brun-doux: #6b5d4e;
+      --rouge: #a5402d;
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: var(--beige) !important;
+      color: var(--brun);
+    }
+
+    .message-chargement {
+      padding: 80px 20px;
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 18px;
+      color: var(--brun-doux);
+    }
+
+    body:has(#nc-root) .message-chargement {
+      display: none;
+    }
+
+    /* =====================================================
+       Écran de connexion
+       ===================================================== */
+    [class*="StyledAuthenticationPage"] {
+      background: var(--beige);
+    }
+
+    [class*="StyledAuthenticationPage"] button {
+      background: var(--brun) !important;
+      color: #fff !important;
+    }
+
+    [class*="StyledAuthenticationPage"] button:hover {
+      background: var(--dore) !important;
+    }
+
+    /* =====================================================
+       Bandeau du haut
+       ===================================================== */
+    [class*="AppHeader-css"],
+    [class*="-ToolbarContainer"] {
+      background: var(--beige-clair) !important;
+      border-bottom: 1px solid var(--bordure);
+      box-shadow: none !important;
+    }
+
+    [class*="AppHeaderButton"],
+    [class*="AppHeaderButton"] svg,
+    [class*="AppHeaderSiteLink"],
+    [class*="PreviewLink"],
+    [class*="PreviewLink"] svg {
+      color: var(--brun-doux) !important;
+    }
+
+    [class*="AppHeaderButton"]:hover,
+    [class*="AppHeaderButton"].header-link-active,
+    [class*="AppHeaderButton"].header-link-active svg {
+      color: var(--brun) !important;
+      background: transparent !important;
+    }
+
+    /* =====================================================
+       Page « Contenus » (menu de gauche et carte)
+       ===================================================== */
+    [class*="SidebarContainer"],
+    [class*="CollectionTopContainer"],
+    [class*="-ListCard-"] {
+      background: #fff !important;
+      border: 1px solid var(--bordure);
+      box-shadow: none !important;
+    }
+
+    [class*="SidebarNavLink"].sidebar-active {
+      background: var(--beige) !important;
+      border-left-color: var(--dore) !important;
+      color: var(--brun) !important;
+    }
+
+    [class*="SidebarNavLink"]:hover,
+    [class*="SidebarNavLink"].sidebar-active svg {
+      color: var(--brun) !important;
+    }
+
+    [class*="ListCardLink"]:hover {
+      background: var(--beige-clair) !important;
+    }
+
+    /* Recherche et choix grille/liste : inutiles avec une seule collection */
+    [class*="CollectionMain"] [class*="ViewControlsSection"],
+    [class*="SidebarContainer"] [class*="SearchContainer"] {
+      display: none;
+    }
+
+    /* =====================================================
+       Éditeur : colonne unique, centrée
+       ===================================================== */
+    [class*="EditorContainer"],
+    [class*="EditorContainer"] [class*="ControlPaneContainer"] {
+      background: var(--beige) !important;
+    }
+
+    [class*="ControlPaneContainer"] > [class*="ControlPaneContainer"] {
+      max-width: 860px;
+      padding: 8px 16px 60px;
+    }
+
+    [class*="-ControlContainer"] {
+      margin-top: 14px !important;
+    }
+
+    /* Libellés des champs */
+    [class*="-FieldLabel"] {
+      background: transparent !important;
+      color: var(--brun) !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      text-transform: none !important;
+      padding: 0 0 5px !important;
+    }
+
+    [class*="-FieldLabel"] span {
+      color: var(--brun-doux);
+      font-weight: 400;
+    }
+
+    /* Textes d'aide */
+    [class*="-ControlHint"] {
+      color: var(--brun-doux) !important;
+      font-size: 12.5px !important;
+      line-height: 1.45;
+      margin: 5px 0 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Messages d'erreur, en minuscules pour rester lisibles */
+    [class*="-ControlErrorsList"] {
+      color: var(--rouge) !important;
+      font-size: 12.5px !important;
+      line-height: 1.4;
+      text-transform: none !important;
+    }
+
+    [class*="-ControlErrorsList"] li {
+      text-transform: none !important;
+    }
+
+    /* Champs de texte */
+    [class*="-ControlContainer"] input[type="text"] {
+      min-height: 0 !important;
+      height: 42px;
+      padding: 8px 12px !important;
+      font-size: 15px !important;
+      background: #fff !important;
+      color: var(--brun) !important;
+      border: 1px solid var(--bordure) !important;
+      border-radius: 6px !important;
+    }
+
+    [class*="-ControlContainer"] input[type="text"]:focus {
+      border-color: var(--dore) !important;
+      box-shadow: 0 0 0 3px rgba(138, 111, 84, 0.2) !important;
+      outline: none;
+    }
+
+    /* =====================================================
+       Liste des œuvres
+       ===================================================== */
+
+    /* Le mode d'emploi se place au-dessus de la liste, pas tout en bas */
+    [class*="ControlPaneContainer"] > [class*="ControlPaneContainer"] > [class*="-ControlContainer"] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    [class*="ControlPaneContainer"] > [class*="ControlPaneContainer"] > [class*="-ControlContainer"] > [class*="-ControlTopbar"] {
+      display: none;
+    }
+
+    [class*="ControlPaneContainer"] > [class*="ControlPaneContainer"] > [class*="-ControlContainer"] > [class*="-ControlHint"] {
+      order: -1;
+      margin: 0 0 12px !important;
+      font-size: 14px !important;
+    }
+
+    [class*="-ControlContainer"] > div:has(> [class*="-TopBarContainer"]) {
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+    }
+
+    [class*="-TopBarContainer"] {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--brun) !important;
+      color: #fff !important;
+      padding: 10px 14px !important;
+      border-radius: 6px !important;
+      margin: 0 0 10px !important;
+    }
+
+    [class*="-TopBarContainer"] button,
+    [class*="-TopBarContainer"] svg {
+      color: #fff !important;
+    }
+
+    [class*="-TopBarContainer"] [class*="-AddButton"] {
+      background: var(--beige) !important;
+      color: var(--brun) !important;
+      font-size: 14px;
+      padding: 8px 14px !important;
+      border-radius: 5px;
+    }
+
+    [class*="-TopBarContainer"] [class*="-AddButton"] svg {
+      color: var(--brun) !important;
+    }
+
+    /* Une œuvre = une ligne */
+    [class*="-SortableListItem"] {
+      position: relative;
+      margin: 0 0 6px !important;
+      padding: 0 !important;
+      background: #fff !important;
+      border: 1px solid var(--bordure) !important;
+      border-radius: 6px !important;
+      overflow: hidden;
+    }
+
+    [class*="-SortableListItem"]:hover {
+      border-color: var(--dore) !important;
+    }
+
+    [class*="-StyledListItemTopBar"] {
+      height: 52px !important;
+      background: transparent !important;
+      border-radius: 0 !important;
+    }
+
+    /* Toute la ligne est cliquable pour ouvrir la fiche */
+    [class*="-StyledListItemTopBar"] > button:first-child {
+      flex: 1 1 auto;
+      width: auto !important;
+      height: 100% !important;
+      justify-content: flex-start !important;
+      padding-left: 12px !important;
+    }
+
+    /* Fiche ouverte : le bouton du haut indique comment la refermer */
+    [class*="-SortableListItem"]:has(> div:last-child:not(.css-dcc2zv)) [class*="-StyledListItemTopBar"] > button:first-child::after {
+      content: "Fermer la fiche";
+      margin-left: 10px;
+      font-size: 14px;
+      color: var(--brun-doux);
+    }
+
+    /* Poignée pour changer l'ordre, et croix pour supprimer */
+    [class*="-DragIconContainer"] {
+      width: 40px !important;
+      height: 52px !important;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+    }
+
+    [class*="-StyledListItemTopBar"] > button:last-child {
+      width: 44px !important;
+      height: 100% !important;
+    }
+
+    [class*="-StyledListItemTopBar"] svg {
+      color: var(--brun-doux) !important;
+    }
+
+    [class*="-StyledListItemTopBar"] > button:last-child:hover svg {
+      color: var(--rouge) !important;
+    }
+
+    /* Nom de l'œuvre, sur la même ligne que les boutons */
+    [class*="-NestedObjectLabel"] {
+      position: absolute;
+      top: 0;
+      left: 40px;
+      right: 92px;
+      height: 52px;
+      line-height: 52px;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: var(--brun) !important;
+      font-size: 15px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    /* Miniature dans la ligne fermée (classe propre à la version 3.8.3) */
+    [class*="-SortableListItem"]:has(> .css-dcc2zv) [class*="-NestedObjectLabel"] {
+      left: 100px;
+    }
+
+    [class*="-SortableListItem"] > .css-dcc2zv {
+      display: block !important;
+      position: absolute;
+      top: 5px;
+      left: 40px;
+      width: 48px;
+      height: 42px;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .css-dcc2zv * {
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+    }
+
+    .css-dcc2zv [class*="-ControlContainer"]:not(:first-child),
+    .css-dcc2zv [class*="-ControlTopbar"],
+    .css-dcc2zv [class*="-ControlHint"],
+    .css-dcc2zv button {
+      display: none !important;
+    }
+
+    .css-dcc2zv > div {
+      display: block !important;
+    }
+
+    .css-dcc2zv [class*="-ImageWrapper"],
+    .css-dcc2zv [class*="-StyledImage"] {
+      width: 48px !important;
+      height: 42px !important;
+    }
+
+    /* =====================================================
+       Fiche ouverte : deux colonnes compactes
+       ===================================================== */
+    [class*="-SortableListItem"] > div:last-child:not(.css-dcc2zv) {
+      padding: 4px 18px 18px !important;
+      border: 0 !important;
+      border-top: 1px solid var(--beige-fonce) !important;
+      background: transparent !important;
+    }
+
+    [class*="-SortableListItem"] > div:last-child:not(.css-dcc2zv) > div {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 24px;
+      align-items: start;
+    }
+
+    /* L'image et le titre prennent toute la largeur */
+    [class*="-SortableListItem"] > div:last-child:not(.css-dcc2zv) > div > div:nth-child(-n + 2) {
+      grid-column: 1 / -1;
+    }
+
+    /* Cadres de l'image et des interrupteurs Oui / Non */
+    [class*="-SortableListItem"] [class*="-ControlContainer"] > div:has(> button[role="switch"]) {
+      min-height: 0 !important;
+      padding: 7px 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+    }
+
+    [class*="-SortableListItem"] > div:last-child:not(.css-dcc2zv) [class*="-ControlContainer"] > div:has(> span) {
+      min-height: 0 !important;
+      padding: 12px !important;
+      border: 1px solid var(--bordure) !important;
+      border-radius: 6px !important;
+      background: var(--beige-clair) !important;
+    }
+
+    button[role="switch"][aria-checked="true"] [class*="ToggleBackground"] {
+      background: var(--dore) !important;
+    }
+
+    /* =====================================================
+       Images : jamais plus de 240 x 160 pixels
+       ===================================================== */
+    [class*="-ImageWrapper"] {
+      width: 240px !important;
+      height: 160px !important;
+      max-width: 100%;
+      box-sizing: border-box;
+      background: #fff !important;
+      border: 1px solid var(--bordure) !important;
+      border-radius: 4px !important;
+      box-shadow: none !important;
+    }
+
+    [class*="-StyledImage"] {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 240px !important;
+      max-height: 160px !important;
+      margin: 0 auto;
+      object-fit: contain !important;
+      object-position: center;
+    }
+
+    /* Boutons de l'image placés à droite de la photo */
+    [class*="-ControlContainer"] div:has(> [class*="-ImageWrapper"]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+    }
+
+    [class*="-SortableListItem"] > div:last-child:not(.css-dcc2zv) [class*="-ImageWrapper"] {
+      flex: 0 1 240px;
+      margin: 0 !important;
+    }
+
+    [class*="-FileWidgetButton-"] {
+      background: var(--beige-fonce) !important;
+      color: var(--brun) !important;
+    }
+
+    /* =====================================================
+       Téléphone
+       ===================================================== */
+    @media (max-width: 799px) {
+      [class*="AppHeaderContent"],
+      [class*="CollectionContainer"],
+      [class*="-AppMainContainer"],
+      [class*="-EditorContainer"],
+      [class*="-ToolbarContainer"] {
+        min-width: 0 !important;
+      }
+
+      [class*="AppHeaderSiteLink"],
+      [class*="PreviewButtonContainer"],
+      [class*="-BackCollection"],
+      [class*="SidebarContainer"] {
+        display: none !important;
+      }
+
+      [class*="CollectionMain"] {
+        padding-left: 0 !important;
+      }
+
+      [class*="CollectionTopContainer"],
+      [class*="-ListCard-"] {
+        width: auto !important;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+
+      [class*="ControlPaneContainer"] > [class*="ControlPaneContainer"] {
+        padding: 4px 8px 60px;
+      }
+
+      [class*="-SortableListItem"] > div:last-child:not(.css-dcc2zv) > div {
+        grid-template-columns: 1fr;
+      }
+
+      [class*="-NestedObjectLabel"] {
+        font-size: 14px !important;
+      }
+
+      [class*="AppHeaderContent"] {
+        padding: 0 8px !important;
+      }
+
+      /* Bibliothèque d'images : les boutons passent à la ligne */
+      .ReactModalPortal [class*="-StyledModal"] {
+        grid-template-rows: auto 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 94vw !important;
+        max-width: 94vw !important;
+        box-sizing: border-box;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+      }
+
+      .ReactModalPortal [class*="-RowContainer"] {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .ReactModalPortal [class*="-ButtonsContainer"] {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .ReactModalPortal [class*="-ButtonsContainer"] > * {
+        flex: 1 1 100%;
+        margin: 0 !important;
+        text-align: center;
+      }
+
+      .ReactModalPortal [class*="-LibraryTop"],
+      .ReactModalPortal [class*="-ButtonsContainer"] > * {
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      .ReactModalPortal [class*="-ActionButton"] {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
+  <p class="message-chargement">Chargement de l'administration…</p>
+  <noscript>
+    <p>L'administration a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur.</p>
+  </noscript>
 
-    <header class="hero">
-        <div class="hero-content">
-            <h1>Daniel CHARRIER</h1>
-            <p class="sous-titre">Artiste peintre Voironnais</p>
-            <p class="accroche">" La peinture est une poésie qui se perçoit au lieu de s'entendre "</p>
-        </div>
-    </header>
+  <script>
+    // Il n'y a qu'une seule liste : on l'ouvre directement après la connexion
+    function ouvrirListe() {
+      if (window.location.hash === '#/collections/oeuvres') {
+        window.location.replace('#/collections/oeuvres/entries/liste');
+      }
+    }
+    window.addEventListener('hashchange', ouvrirListe);
+    window.setInterval(ouvrirListe, 500);
+  </script>
 
-    <section id="bio" class="container">
-        <h2>L'Atelier</h2>
-        
-        <div class="bio-conteneur">
-            <div class="photo-artiste">
-                <img src="daniel.jpg" alt="Daniel Charrier, artiste peintre" />
-            </div>
-            
-            <div class="bio-texte">
-                <p>
-                    Je me présente Daniel CHARRIER artiste peintre Voironnais.<br />
-                    Cela fait <strong>47 ans</strong> que je peins à l'huile, c'est une passion qui est devenue mon métier suite à une
-                    succession d'opportunités. J'utilise la technique de la renaissance c'est à dire le <strong>glacis</strong>.<br />
-                    Une époque qui me passionne, je suis autodidacte.
-                </p>
-                <p>
-                    En 2002 une rencontre va changer mon parcours : en effet ma femme va faire la connaissance dans
-                    une circonstance improbable d'une artiste peintre de renommée internationale (Pierrette Van
-                    Ginneken) qui va m'aiguiller sur Paris pour participer à un concours international où je serai primé
-                    la première année puis la seconde avec deux prix (<em>médaille de vermeille avec mention et prix du
-                    comité directeur</em>).
-                </p>
-                <p>
-                    J'ai donné des cours de peinture artistique pendant <strong>17 années</strong> et participé à de très nombreuses expositions.<br />
-                    Je peux travailler sur commande touchant tous les sujets : <em>portraits, animaux, paysages, marines, natures mortes</em>...
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section id="galerie-mini" class="container">
-        <h2>Œuvres récentes</h2>
-        <div class="grille" id="liste-accueil">
-            <!-- Les œuvres seront chargées ici -->
-        </div>
-        <div class="text-center" style="margin-top: 30px;">
-            <a href="galerie.html" class="bouton">Voir toutes les œuvres →</a>
-        </div>
-    </section>
-
-    <footer>
-        <p>
-            <a href="index.html">Accueil</a> &bull; 
-            <a href="galerie.html">Galerie</a> &bull; 
-            <a href="contact.html">Contact</a> &bull; 
-            <a href="mentions-legales.html">Mentions légales</a> &bull; 
-            <a href="/admin/">Administration</a>
-        </p>
-        <p class="copyright">&copy; 2026 Daniel Charrier - Tous droits réservés</p>
-    </footer>
-
-    <script>
-        function getImageSrc(fichier) {
-            if (!fichier) return '';
-            if (fichier.startsWith('http') || fichier.startsWith('/')) return fichier;
-            if (fichier.startsWith('peintures/')) return '/' + fichier;
-            return '/peintures/' + fichier;
-        }
-
-        document.addEventListener("DOMContentLoaded", async function() {
-            const container = document.getElementById('liste-accueil');
-
-            try {
-                const response = await fetch('/_data/oeuvres.json', { cache: 'no-store' });
-                if (!response.ok) throw new Error('Fichier introuvable : HTTP ' + response.status);
-
-                const data = await response.json();
-                const oeuvres = Array.isArray(data) ? data : (data.oeuvres || []);
-
-                const featured = oeuvres.filter(oeuvre => oeuvre.featured === true);
-                const recentes = [...oeuvres].slice(-6).reverse();
-                const toShow = featured.length > 0 ? featured.slice(0, 6) : recentes;
-
-                container.innerHTML = '';
-
-                toShow.forEach(oeuvre => {
-                    let textePrix = "";
-                    let stylePrix = "font-weight: bold; margin-top: 5px;";
-
-                    if (oeuvre.prix === "Réservé") {
-                        textePrix = "Réservé";
-                        stylePrix += " color: #28a745;";
-                    } else if (oeuvre.prix) {
-                        textePrix = oeuvre.prix + " €";
-                        stylePrix += " color: #3e3328;";
-                    }
-
-                    const mentionVendu = oeuvre.vendu
-                        ? `<span style="color: #d9534f; font-weight: bold; display: block; margin-top: 5px;">Vendu</span>`
-                        : "";
-
-                    container.innerHTML += `
-                        <div class="carte">
-                            <img src="${getImageSrc(oeuvre.fichier)}" alt="${oeuvre.titre}" />
-                            <p class="titre-oeuvre">${oeuvre.titre}</p>
-                            <p class="description">${oeuvre.technique} - ${oeuvre.dimensions}</p>
-                            <p class="prix" style="${stylePrix}">${textePrix}</p>
-                            ${mentionVendu}
-                        </div>
-                    `;
-                });
-
-                if (toShow.length === 0) {
-                    container.innerHTML = '<p style="text-align:center; color:#7a6b5c;">Aucune œuvre récente à afficher pour le moment.</p>';
-                }
-            } catch (error) {
-                console.error('Erreur chargement œuvres :', error);
-                container.innerHTML = '<p style="text-align:center; color:#7a6b5c;">Aucune œuvre récente à afficher pour le moment.</p>';
-            }
-        });
-    </script>
+  <!-- Decap CMS 3.8.3. Le français est déjà inclus dans ce fichier. -->
+  <script src="https://unpkg.com/decap-cms@3.8.3/dist/decap-cms.js"></script>
 </body>
 </html>

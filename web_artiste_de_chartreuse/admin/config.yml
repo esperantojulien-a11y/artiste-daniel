@@ -44,48 +44,55 @@ public_folder: "/peintures"
 collections:
   - name: "oeuvres"
     label: "Œuvres d'art"
+    # Pas de grand aperçu à droite : la fiche occupe toute la page
+    editor:
+      preview: false
     files:
       - name: "liste"
         label: "Gestion des œuvres"
         file: "web_artiste_de_chartreuse/_data/oeuvres.json"
         fields:
-          - label: "Liste des œuvres"
+          - label: "Œuvres"
+            label_singular: "une œuvre"
             name: "oeuvres"
             widget: "list"
             collapsed: true
-            summary: "{{fields.titre}} — {{fields.dimensions}}"
+            summary: "{{fields.titre}} — {{fields.dimensions}}{{fields.vendu | ternary(' — VENDU', '')}}"
+            hint: "Cliquez sur une ligne pour ouvrir la fiche. Une nouvelle œuvre s'ajoute tout en bas de la liste. La croix supprime l'œuvre du site. Rien n'est en ligne tant que vous n'avez pas cliqué sur « Publier » en haut de la page."
             fields:
               - label: "Image de l'œuvre"
                 name: "fichier"
                 widget: "image"
-                hint: "Téléversez la photo du tableau. Elle sera enregistrée dans /peintures et affichée sur le site."
+                choose_url: false
+                hint: "Choisissez une photo du tableau, bien droite et sans le mur autour."
               - label: "Titre"
                 name: "titre"
                 widget: "string"
-                hint: "Le nom du tableau tel qu'il apparaîtra sur le site."
+                hint: "Le nom du tableau, tel qu'il apparaîtra sur le site."
               - label: "Prix (€)"
                 name: "prix"
                 widget: "string"
                 required: false
-                hint: "Laissez vide si le tableau n'est pas à vendre. Écrivez « Réservé » si une vente est en cours."
+                pattern: ['^(Réservé|[0-9]+([.,][0-9]{1,2})?)$', "Écrivez seulement un nombre (exemple : 350), ou le mot Réservé, ou laissez vide"]
+                hint: "Le nombre seul, sans le signe € (exemple : 350). Laissez vide si le tableau n'est pas à vendre. Écrivez Réservé si une vente est en cours."
               - label: "Vendu"
                 name: "vendu"
                 widget: "boolean"
                 default: false
                 required: false
-                hint: "Cochez si le tableau a été vendu."
+                hint: "Activez si le tableau est vendu : la mention « Vendu » s'affichera en rouge sur le site."
               - label: "Technique"
                 name: "technique"
                 widget: "string"
                 default: "Huile sur toile"
-                hint: "Par exemple : Huile sur toile, Huile sur bois, Aquarelle…"
+                hint: "Exemples : Huile sur toile, Huile sur bois, Aquarelle."
               - label: "Dimensions"
                 name: "dimensions"
                 widget: "string"
-                hint: "Par exemple : 70cm x 50cm, 1m20 x 90cm…"
+                hint: "Exemples : 70cm x 50cm, 1m20 x 90cm."
               - label: "Afficher sur la page d'accueil"
                 name: "featured"
                 widget: "boolean"
                 default: false
                 required: false
-                hint: "Cochez pour mettre cette œuvre en avant sur la page d'accueil. Seules les 6 premières œuvres cochées seront visibles."
+                hint: "Activez pour montrer l'œuvre sur l'accueil. 6 œuvres au maximum : au-delà, seules les 6 premières de la liste s'affichent."
