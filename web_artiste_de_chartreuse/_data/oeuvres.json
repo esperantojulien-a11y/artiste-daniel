@@ -565,6 +565,14 @@
       "fichier": "/peintures/1000014557.jpg",
       "titre": "Père et fils",
       "dimensions": "45cm x 35cm"
+    },
+    {
+      "vendu": true,
+      "technique": "Huile sur toile",
+      "featured": false,
+      "fichier": "/peintures/20261216_092109.jpg",
+      "titre": "Chaussure des champs",
+      "dimensions": "45cmx35cm"
     }
   ]
 }
