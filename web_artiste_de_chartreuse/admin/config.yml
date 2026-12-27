@@ -54,11 +54,12 @@ collections:
         fields:
           - label: "Œuvres"
             label_singular: "une œuvre"
+            add_to_top: true
             name: "oeuvres"
             widget: "list"
             collapsed: true
             summary: "{{fields.titre}} — {{fields.dimensions}}{{fields.vendu | ternary(' — VENDU', '')}}"
-            hint: "Cliquez sur une ligne pour ouvrir la fiche. Une nouvelle œuvre s'ajoute tout en bas de la liste. La croix supprime l'œuvre du site. Rien n'est en ligne tant que vous n'avez pas cliqué sur « Publier » en haut de la page."
+            hint: "Cliquez sur une ligne pour ouvrir la fiche. Une nouvelle œuvre s'ajoute tout en haut de la liste. La croix supprime l'œuvre du site. Rien n'est en ligne tant que vous n'avez pas cliqué sur « Publier » en haut de la page."
             fields:
               - label: "Image de l'œuvre"
                 name: "fichier"
