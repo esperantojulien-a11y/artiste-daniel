@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - Daniel Charrier</title>
+    <meta name="description" content="Contacter Daniel Charrier, artiste peintre à Voiron : téléphone, email et adresse. Peintures à l'huile et commandes." />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .contact-intro {
+            font-size: 1.1rem;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0 30px;
+        }
+
+        .contact-actions .bouton {
+            background-color: #7d654c;
+        }
+
+        .contact-actions .bouton:hover {
+            background-color: #3e3328;
+        }
+
+        .contact-coordonnees > div {
+            display: flex;
+            gap: 20px;
+            padding: 14px 0;
+            border-top: 1px solid #d4c5b2;
+        }
+
+        .contact-coordonnees dt {
+            flex: 0 0 110px;
+            color: #5a4c3e;
+        }
+
+        .contact-coordonnees a {
+            color: #3e3328;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            .contact-coordonnees > div {
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .contact-coordonnees dt {
+                flex-basis: auto;
+            }
+
+            .contact-actions .bouton {
+                flex: 1 1 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Daniel CHARRIER</h1>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="galerie.html">Galerie</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Contact</h2>
+
+        <p class="contact-intro">
+            Une question sur une œuvre, une commande ou une exposition ?
+            Appelez-moi ou écrivez-moi, je vous répondrai personnellement.
+        </p>
+
+        <div class="contact-actions">
+            <a class="bouton" href="tel:+33634040379">Appeler</a>
+            <a class="bouton" href="mailto:artistes38@gmail.com?subject=Demande%20depuis%20le%20site%20danielcharrier.com">Envoyer un email</a>
+        </div>
+
+        <dl class="contact-coordonnees">
+            <div>
+                <dt>Téléphone</dt>
+                <dd><a href="tel:+33634040379">+33 6 34 04 03 79</a></dd>
+            </div>
+            <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:artistes38@gmail.com">artistes38@gmail.com</a></dd>
+            </div>
+            <div>
+                <dt>Adresse</dt>
+                <dd>
+                    Daniel Charrier, artiste peintre<br />
+                    91 avenue de la Croix Maurin<br />
+                    38500 Voiron, France
+                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section>
+        <h2>Peindre sur commande</h2>
+        <p>
+            Je travaille sur commande sur tous les sujets : portraits, animaux, paysages,
+            marines, natures mortes… Pour en parler, indiquez-moi le sujet et les dimensions
+            souhaités, et joignez une photo à votre email si vous en avez une.
+        </p>
+    </section>
+
+    <footer>
+        <p>
+            <a href="index.html">Accueil</a> &bull; 
+            <a href="galerie.html">Galerie</a> &bull; 
+            <a href="contact.html">Contact</a> &bull; 
+            <a href="mentions-legales.html">Mentions légales</a> &bull; 
+            <a href="/admin/">Administration</a>
+        </p>
+        <p class="copyright">&copy; 2026 Daniel Charrier - Tous droits réservés</p>
+    </footer>
+
+</body>
+</html>
