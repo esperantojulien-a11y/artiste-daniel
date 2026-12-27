@@ -220,3 +220,22 @@ footer a {
         margin-bottom: 20px;
     }
 }
+
+/* === BOUTON ADMIN, EN HAUT À GAUCHE === */
+.lien-admin {
+    position: absolute;
+    top: 14px;
+    left: 20px;
+    padding: 6px 16px;
+    border: 1px solid #b8a18a;
+    border-radius: 40px;
+    background-color: #fffcf5;
+    color: #3e3328;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.lien-admin:hover {
+    background-color: #3e3328;
+    color: #fff;
+}
