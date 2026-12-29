@@ -1,6 +1,15 @@
 {
   "oeuvres": [
     {
+      "vendu": false,
+      "technique": "Huile sur toile",
+      "featured": false,
+      "fichier": "/peintures/1000014693.jpg",
+      "titre": "Départ  aux  champs ",
+      "prix": "120",
+      "dimensions": "40 cm x 33 cm "
+    },
+    {
       "titre": "Africaine Peuls",
       "featured": false,
       "fichier": "africaine-peuls-huile-sur-toile-70cmx-50-cm.jpg",
@@ -496,21 +505,21 @@
       "vendu": true
     },
     {
-      "titre": "Solitude",
-      "featured": true,
-      "fichier": "solitude-huile-sur-toile-72cm-x-50cm.JPG",
-      "technique": "Huile sur toile",
-      "dimensions": "72cm x 50cm",
-      "prix": "350",
-      "vendu": false
-    },
-    {
       "titre": "Sérénité",
       "featured": false,
       "fichier": "sérénité-huile-sur-toile-1mx80-cm.jpg",
       "technique": "Huile sur toile",
       "dimensions": "1m x 80cm",
       "prix": "890",
+      "vendu": false
+    },
+    {
+      "titre": "Solitude",
+      "featured": true,
+      "fichier": "solitude-huile-sur-toile-72cm-x-50cm.JPG",
+      "technique": "Huile sur toile",
+      "dimensions": "72cm x 50cm",
+      "prix": "350",
       "vendu": false
     },
     {
